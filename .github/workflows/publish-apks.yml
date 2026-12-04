@@ -20,22 +20,22 @@ jobs:
         shell: bash
         run: |
           printf '%s\n' \
-            '5422de6ae4ccd1c2f346b6df6fd7ae8cfb54fe385c1b532a424d9c7374b6c84d  OneUI-LiquidGlass-LiveBackground-test2.apk' \
-            '0a9276078341a337b20086c9df3cafd2b7047c7413d1a01c157b22e1da279c24  ControlCenter-2.24-LiveBackground-test1.apk' \
+            'c26a3fb60162333f3c69dee885ab28ecf27785ebfa74f0b1162a5175d08dbc39  OneUI-LiquidGlass-Smooth-test3.apk' \
+            '13e114c7ccd10d44460738331f99072a7cd0aae1adc89943db0343c8d5f51d49  ControlCenter-2.24-Smooth-test2.apk' \
             | sha256sum --check --strict
       - name: Upload Liquid Glass
         uses: actions/upload-artifact@v4
         with:
-          name: LiquidGlass-LiveBackground
-          path: OneUI-LiquidGlass-LiveBackground-test2.apk
+          name: LiquidGlass-Smooth
+          path: OneUI-LiquidGlass-Smooth-test3.apk
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
       - name: Upload ControlCenter
         uses: actions/upload-artifact@v4
         with:
-          name: ControlCenter-LiveBackground
-          path: ControlCenter-2.24-LiveBackground-test1.apk
+          name: ControlCenter-Smooth
+          path: ControlCenter-2.24-Smooth-test2.apk
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
