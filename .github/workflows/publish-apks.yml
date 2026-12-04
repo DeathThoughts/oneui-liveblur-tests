@@ -21,7 +21,7 @@ jobs:
         run: |
           printf '%s\n' \
             'c26a3fb60162333f3c69dee885ab28ecf27785ebfa74f0b1162a5175d08dbc39  OneUI-LiquidGlass-Smooth-test3.apk' \
-            '13e114c7ccd10d44460738331f99072a7cd0aae1adc89943db0343c8d5f51d49  ControlCenter-2.24-Smooth-test2.apk' \
+            'e2d6f82210e191e908fa3f65f8255d061e53ce73a312ea19de10b8b5eebd0401  ControlCenter-2.24-Resume-test3.apk' \
             | sha256sum --check --strict
       - name: Upload Liquid Glass
         uses: actions/upload-artifact@v4
@@ -34,8 +34,8 @@ jobs:
       - name: Upload ControlCenter
         uses: actions/upload-artifact@v4
         with:
-          name: ControlCenter-Smooth
-          path: ControlCenter-2.24-Smooth-test2.apk
+          name: ControlCenter-Resume
+          path: ControlCenter-2.24-Resume-test3.apk
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
