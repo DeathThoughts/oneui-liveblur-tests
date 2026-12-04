@@ -1,0 +1,41 @@
+name: Publish APKs
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.apk'
+      - '.github/workflows/publish-apks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify APK checksums
+        shell: bash
+        run: |
+          printf '%s\n' \
+            '5422de6ae4ccd1c2f346b6df6fd7ae8cfb54fe385c1b532a424d9c7374b6c84d  OneUI-LiquidGlass-LiveBackground-test2.apk' \
+            '0a9276078341a337b20086c9df3cafd2b7047c7413d1a01c157b22e1da279c24  ControlCenter-2.24-LiveBackground-test1.apk' \
+            | sha256sum --check --strict
+      - name: Upload Liquid Glass
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidGlass-LiveBackground
+          path: OneUI-LiquidGlass-LiveBackground-test2.apk
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Upload ControlCenter
+        uses: actions/upload-artifact@v4
+        with:
+          name: ControlCenter-LiveBackground
+          path: ControlCenter-2.24-LiveBackground-test1.apk
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
